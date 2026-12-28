@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "outing"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Out of House (demo)</title>
+<style>body{font:16px system-ui;max-width:34rem;margin:auto;padding:1rem}label{display:block;margin:.5rem 0}button{padding:.5rem 1rem}li{margin:.5rem 0}</style>
+<link rel="stylesheet" href="assistant.css">
+<h1>Out of House</h1>
+<p>Demo only. All venues are made up.</p>
+<form id="f">
+  <label><input type="checkbox" name="need" value="wheelchair"> Wheelchair access</label>
+  <label><input type="checkbox" name="need" value="captions"> Captions</label>
+  <label><input type="checkbox" name="need" value="nutAllergy"> Nut allergy</label>
+  <label>Group budget $<input type="number" name="budget" value="120" min="0"></label>
+  <button>Find a plan</button>
+</form>
+<ul id="out" aria-live="polite"></ul>
+<p>For allergies, always confirm directly with the venue.</p>
+<p id="saved" role="status"></p>
+<!--
+  Assistant mount. Put this section where visitors expect help, for example below the
+  main content or beside the cart. Keep the ids: site.js uses #assistant-status and
+  #agent-app, and the runtime fills the data-ns-slot elements.
+  Also add <script type="module" src="site.js"></script> to the page head. If the page
+  script exports its page object for site.js and the actions module, load it with
+  type="module" too.
+-->
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the planner</h2>
+  <p>Describe your group and the assistant plans an outing. It needs your own AI key.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</html>
